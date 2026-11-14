@@ -2,13 +2,13 @@
 
 > **Fundamentos de la Programación** | Proyecto Integrativo
 >
-> **Equipo:** Integrante 1 · Integrante 2 · Integrante 3
+> **Equipo:** Martin Aranda · Abriham Aponte · Natalia Molina
 >
-> **Carrera:** Ingeniería en Computación
+> **Carrera:** Ingeniería civil en informatica y Computación
 >
 > **Asignatura:** ICC202 — Fundamentos de la Programación
 >
-> **Docente:** [Nombre del docente]
+> **Docente:** Daniela Salinas
 
 ---
 
@@ -520,7 +520,3 @@ for producto in inventario:
     if cumple:
         encontrados.append(producto)
 ```
-
----
-
-> **Nota:** Este README cumple con la estructura del Producto B (Informe Técnico) de la rúbrica de evaluación, cubriendo las 13 secciones requeridas: portada, problemática, objetivos, resultados de aprendizaje, descripción de datos, diseño del algoritmo, investigación y justificación, funcionalidades, conexión Excel, pruebas, ética y limitaciones, conclusiones y anexos.
