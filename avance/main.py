@@ -1,10 +1,14 @@
 from rich import box
+from openpyxl import load_workbook
+from pathlib import Path
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
 
 console = Console()
+
+RUTA_EXCEL = Path(__file__).resolve().parent.parent / "data" / "inventario.xlsx"
 
 inventario = [
     ["001", "Teclado mecanico", "Perifericos", 25000, 12],
@@ -41,6 +45,7 @@ def mostrar_menu() -> str:
     tabla.add_row("01", "Ver inventario")
     tabla.add_row("02", "Buscar producto")
     tabla.add_row("03", "Ver estadisticas simples")
+    tabla.add_row("04", "Cargar inventario desde Excel")
     tabla.add_row("00", "Salir")
 
     console.print(tabla)
@@ -134,6 +139,31 @@ def mostrar_estadisticas() -> None:
     )
 
 
+def cargar_desde_excel() -> None:
+    global inventario
+
+    try:
+        libro = load_workbook(RUTA_EXCEL, read_only=True, data_only=True)
+        hoja = libro["Sheet1"]
+        filas = list(hoja.iter_rows(values_only=True))
+        libro.close()
+
+        if len(filas) < 2:
+            console.print("[red]El Excel no contiene productos.[/red]")
+            return
+
+        inventario = [
+            list(fila[:5])
+            for fila in filas[1:]
+            if all(valor is not None for valor in fila[:5])
+        ]
+        console.print(
+            f"[green]{len(inventario)} productos cargados desde Excel.[/green]"
+        )
+    except (OSError, KeyError):
+        console.print("[red]No se pudo cargar el archivo Excel.[/red]")
+
+
 def main() -> None:
     while True:
         opcion = mostrar_menu()
@@ -148,6 +178,8 @@ def main() -> None:
             buscar_producto()
         elif opcion == "03":
             mostrar_estadisticas()
+        elif opcion == "04":
+            cargar_desde_excel()
         else:
             console.print("\n[red]Opcion invalida.[/red]")
 

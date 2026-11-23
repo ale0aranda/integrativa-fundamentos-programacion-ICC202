@@ -9,6 +9,7 @@ Este avance incluye:
 - Visualizacion de productos.
 - Busqueda por ID o nombre.
 - Estadisticas simples.
+- Carga de datos reales desde el Excel del proyecto.
 - Ejecucion de salida.
 
 ## Ejecutar
