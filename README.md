@@ -1,5 +1,19 @@
 # Sistema de Gestión de Inventario — ICC202
 
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-openpyxl-217346?logo=microsoftexcel&logoColor=white)
+
+> Aplicación de consola que importa, valida y analiza inventarios almacenados en Excel.
+
+## Inicio rápido
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+```
+
 > **Fundamentos de la Programación** | Proyecto Integrativo
 >
 > **Equipo:** Martin Aranda · Abriham Aponte · Natalia Molina

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inventario-icc202"
+version = "1.0.0"
+description = "Sistema de gestion de inventario desarrollado con Python y Excel"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl",
+    "rich",
+]
+
+[tool.setuptools]
+py-modules = ["main", "excel", "inventario"]
