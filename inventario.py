@@ -7,7 +7,7 @@ from excel import Producto
 
 console = Console()
 
-
+# Formatea valores numericos como moneda con separador de miles por punto
 def formato_pesos(valor: int | float) -> str:
     return f"${valor:,.0f}".replace(",", ".")
 
@@ -18,6 +18,7 @@ def ordenar_matriz(
     descendente: bool = False,
 ) -> list[Producto]:
     """Ordena una copia de la matriz mediante bubble sort."""
+    # Copia superficial por fila para evitar mutar la matriz original
     ordenada = [producto[:] for producto in inventario]
     for limite in range(len(ordenada) - 1, 0, -1):
         hubo_cambio = False
@@ -35,6 +36,7 @@ def ordenar_matriz(
                     ordenada[posicion],
                 )
                 hubo_cambio = True
+        # Detiene el ciclo anticipadamente si ya no hubo intercambios
         if not hubo_cambio:
             break
     return ordenada
@@ -68,7 +70,7 @@ def ordenar_inventario(inventario: list[Producto]) -> None:
     )
     mostrar_inventario(ordenada)
 
-
+# Renderiza la lista de productos en una tabla formateada con valor total calculado
 def mostrar_inventario(inventario: list[Producto]) -> None:
     if not inventario:
         console.print("[yellow]No hay productos registrados.[/yellow]")

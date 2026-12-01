@@ -1,3 +1,5 @@
+# Dependencias de interfaz en consola (Rich) y modulos locales del proyecto
+
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -16,7 +18,7 @@ from inventario import (
 
 console = Console()
 
-
+# Limpia la pantalla, dibuja el menu principal y captura la opcion del usuario
 def mostrar_menu() -> str:
     console.clear()
 
@@ -57,8 +59,9 @@ def mostrar_menu() -> str:
 
     return console.input("[bold cyan]›[/bold cyan] Opcion: ").strip()
 
-
+# Ejecuta la operacion elegida y retorna False solo cuando se solicita salir
 def ejecutar_opcion(opcion: str, inventario: list[list[object]]) -> bool:
+    # Despacho de funciones diferidas (lambda) indexadas por codigo de menu
     acciones = {
         "01": lambda: mostrar_inventario(inventario),
         "02": lambda: analizar_columna(inventario),
@@ -82,9 +85,10 @@ def ejecutar_opcion(opcion: str, inventario: list[list[object]]) -> bool:
     accion()
     return True
 
-
+# Flujo principal: carga los datos, mantiene el ciclo interactivo y controla excepciones
 def main() -> None:
     try:
+        # Carga inicial en memoria desde el archivo Excel
         inventario = cargar_inventario()
 
         console.print(
@@ -98,7 +102,7 @@ def main() -> None:
                 break
 
             console.input("\n[dim]ENTER para continuar...[/dim]")
-
+    # Manejo de salida manual (Ctrl+C) y errores de lectura o dependencias
     except KeyboardInterrupt:
         console.print("\n\n[bold cyan]Sesion finalizada.[/bold cyan]")
 
@@ -110,6 +114,6 @@ def main() -> None:
     finally:
         console.print("[dim]Hasta pronto.[/dim]")
 
-
+# Punto de entrada al ejecutar el archivo directamente
 if __name__ == "__main__":
     main()
